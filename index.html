@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RACHEL — IZZY JONES COACHING</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08080C;--card:#0E0E14;--card2:#12121A;--border:#1C1C28;--text:#E8E4F4;--sub:#4A4860;--violet:#6840C0;--violet2:#8860E0;--violet3:#B090FF;--amber:#D09020;--amber2:#F0B030;--dim:#0A0A10;--white:#F0EEFF}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;overflow-x:hidden;min-height:100vh}
+#loader{position:fixed;inset:0;z-index:9999;background:#050508;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s ease}
+#loader.out{opacity:0;pointer-events:none}
+.ld-progress-circle{position:relative;width:100px;height:100px;margin-bottom:20px}
+.ld-circle-svg{transform:rotate(-90deg);width:100%;height:100%}
+.ld-circle-bg{fill:none;stroke:var(--border);stroke-width:4}
+.ld-circle-prog{fill:none;stroke:var(--violet2);stroke-width:4;stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:283;animation:circleProgress 2.5s ease forwards .3s}
+@keyframes circleProgress{to{stroke-dashoffset:70}}
+.ld-circle-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--violet3);letter-spacing:2px}
+.ld-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,16vw,88px);letter-spacing:6px;color:var(--white);text-align:center;text-shadow:0 0 20px rgba(104,64,192,0.4)}
+.ld-sub{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:5px;color:var(--sub);text-align:center;margin-top:6px}
+.ld-bar-wrap{width:220px;height:3px;background:var(--border);margin-top:24px;overflow:hidden}
+.ld-bar{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--violet2));box-shadow:0 0 8px var(--violet2);animation:ldBar 2s ease .3s forwards}
+@keyframes ldBar{to{width:100%}}
+.ld-pct{font-family:'DM Mono',monospace;font-size:11px;color:var(--violet3);letter-spacing:3px;margin-top:8px;text-align:center}
+header{position:relative;z-index:10;background:var(--bg);border-bottom:3px solid var(--violet)}
+.h-top{padding:8px 16px;display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--sub);border-bottom:1px solid var(--border)}
+.h-live{color:var(--violet3)}
+.hero-block{padding:22px 16px;background:linear-gradient(180deg,var(--card),var(--bg))}
+.progress-badge{display:inline-flex;align-items:center;gap:8px;background:var(--violet);color:var(--white);font-family:'DM Mono',monospace;font-size:9px;letter-spacing:4px;padding:5px 14px;margin-bottom:12px}
+.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(62px,19vw,96px);line-height:.82;letter-spacing:4px;color:var(--white);text-shadow:0 0 20px rgba(104,64,192,0.3)}
+.hero-sub{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:4px;color:var(--sub);margin-top:8px}
+.hero-class{font-size:14px;font-weight:600;letter-spacing:2px;color:var(--violet3);margin-top:4px}
+.progress-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-top:1px solid var(--border)}
+.ps{background:var(--card);padding:14px 8px;text-align:center;border-top:2px solid var(--violet)}
+.ps-n{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--violet3);letter-spacing:2px}
+.ps-l{font-family:'DM Mono',monospace;font-size:7px;letter-spacing:2px;color:var(--sub);margin-top:3px}
+.tabs{display:flex;overflow-x:auto;background:var(--dim);border-bottom:2px solid var(--border);position:sticky;top:0;z-index:100}
+.tab{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--sub);padding:12px 16px;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-2px;cursor:pointer;transition:color .2s}
+.tab.on{color:var(--violet3);border-color:var(--violet)}
+.tab-panel{display:none;padding:16px;animation:fi .3s ease forwards}
+.tab-panel.on{display:block}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-bottom:14px}
+.sc{background:var(--card);padding:13px 6px;text-align:center;border-top:2px solid var(--violet)}
+.sc-n{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--violet3)}
+.sc-l{font-family:'DM Mono',monospace;font-size:7px;letter-spacing:2px;color:var(--sub);margin-top:2px}
+.coach-note{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--violet);padding:14px;margin-bottom:14px}
+.cn-lbl{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:4px;color:var(--violet3);margin-bottom:8px}
+.cn-text{font-size:14px;color:var(--sub);line-height:1.75}
+.cn-text strong{color:var(--text)}
+.training-block{background:var(--card);border:1px solid var(--border);border-top:2px solid var(--violet);margin-bottom:10px}
+.tb-h{background:var(--card2);padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.tb-n{font-size:16px;font-weight:700}
+.tb-badge{background:var(--violet);color:var(--white);font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;padding:3px 8px}
+.ex{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--dim)}
+.ex:last-child{border-bottom:none}
+.ex-chk{width:18px;height:18px;border:1px solid var(--border);border-radius:50%;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;color:transparent;transition:all .15s}
+.ex-chk.done{background:var(--violet);border-color:var(--violet);color:var(--white)}
+.ex-name{flex:1;font-size:14px;font-weight:600}
+.ex-sets{font-family:'DM Mono',monospace;font-size:12px;color:var(--sub)}
+.ex-note{font-size:11px;color:var(--sub);margin-top:2px;font-weight:300}
+.macro-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-bottom:14px}
+.mc{background:var(--card);padding:12px 6px;text-align:center;border-top:2px solid var(--violet)}
+.mc-n{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--violet3)}
+.mc-l{font-family:'DM Mono',monospace;font-size:7px;letter-spacing:2px;color:var(--sub);margin-top:2px}
+.recipe{background:var(--card);border:1px solid var(--border);border-top:2px solid var(--violet);margin-bottom:12px}
+.rh{padding:14px;border-bottom:1px solid var(--border);background:var(--card2)}
+.rh-name{font-size:18px;font-weight:700}
+.rh-macros{display:flex;gap:12px;margin-top:8px}
+.rm{display:flex;flex-direction:column}
+.rm-n{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--violet3)}
+.rm-l{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--sub)}
+.rb{padding:14px;font-size:12px;color:var(--sub);line-height:1.75}
+.ri{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--dim);color:var(--text)}
+.ci-block{margin-bottom:16px}
+.ci-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--sub);display:flex;justify-content:space-between;margin-bottom:8px}
+.ci-score{color:var(--violet3)}
+.ci-slider{width:100%;appearance:none;height:3px;background:var(--dim);outline:none;border-radius:2px}
+.ci-slider::-webkit-slider-thumb{appearance:none;width:14px;height:14px;background:var(--violet);border-radius:50%;cursor:pointer}
+.ci-area{width:100%;background:var(--card2);border:1px solid var(--border);color:var(--text);font-family:'Outfit',sans-serif;font-size:14px;padding:12px;resize:none;outline:none;min-height:80px}
+.btn-sub{width:100%;background:var(--violet);color:var(--white);font-family:'DM Mono',monospace;font-size:12px;letter-spacing:4px;padding:16px;border:none;cursor:pointer;margin-top:14px;transition:background .2s}
+.btn-sub:hover{background:var(--violet2)}
+</style>
+</head>
+<body>
+<div id="loader">
+  <div class="ld-progress-circle">
+    <svg class="ld-circle-svg" viewBox="0 0 100 100"><circle class="ld-circle-bg" cx="50" cy="50" r="45"/><circle class="ld-circle-prog" cx="50" cy="50" r="45"/></svg>
+    <div class="ld-circle-num">75%</div>
+  </div>
+  <div class="ld-name">RACHEL</div>
+  <div class="ld-sub">izzy jones coaching · transformation</div>
+  <div class="ld-bar-wrap"><div class="ld-bar"></div></div>
+  <div class="ld-pct" id="ldPct">0%</div>
+</div>
+<header>
+  <div class="h-top"><div class="h-live">IZZY JONES COACHING · LIVE</div><div>TRANSFORMATION · WEEK 9</div></div>
+  <div class="hero-block">
+    <div class="progress-badge">TRANSFORMATION PROGRAMME · 75% COMPLETE</div>
+    <div class="hero-name">RACHEL</div>
+    <div class="hero-sub">CARDIFF · FAT LOSS + RECOMPOSITION · PHASE 03</div>
+    <div class="hero-class">4 Days Training · Week 9 of 12</div>
+  </div>
+  <div class="progress-stats">
+    <div class="ps"><div class="ps-n">-8.4kg</div><div class="ps-l">THIS PHASE</div></div>
+    <div class="ps"><div class="ps-n">21</div><div class="ps-l">STREAK</div></div>
+    <div class="ps"><div class="ps-n">72</div><div class="ps-l">SESSIONS</div></div>
+    <div class="ps"><div class="ps-n">3</div><div class="ps-l">WKS LEFT</div></div>
+  </div>
+</header>
+<div class="tabs">
+  <div class="tab on" onclick="sw(this,'home')">home</div>
+  <div class="tab" onclick="sw(this,'training')">training</div>
+  <div class="tab" onclick="sw(this,'nutrition')">nutrition</div>
+  <div class="tab" onclick="sw(this,'recipes')">recipes</div>
+  <div class="tab" onclick="sw(this,'checkin')">check-in</div>
+</div>
+<div id="home" class="tab-panel on">
+  <div class="stat-row">
+    <div class="sc"><div class="sc-n">-8.4kg</div><div class="sc-l">PROGRESS</div></div>
+    <div class="sc"><div class="sc-n">21</div><div class="sc-l">STREAK</div></div>
+    <div class="sc"><div class="sc-n">72</div><div class="sc-l">SESSIONS</div></div>
+    <div class="sc"><div class="sc-n">3</div><div class="sc-l">WKS LEFT</div></div>
+  </div>
+  <div class="coach-note">
+    <div class="cn-lbl">IZZY NOTE</div>
+    <div class="cn-text">Rachel — <strong>8.4kg down in 9 weeks and you are still training with full intensity.</strong> That is not an accident. That is the work you have put in. Three weeks left. Keep the nutrition tight. Everything compounds from here.</div>
+  </div>
+</div>
+<div id="training" class="tab-panel">
+  <div class="training-block">
+    <div class="tb-h"><div><div class="tb-n">Wednesday — Lower + Cardio</div><div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--sub);margin-top:2px">strength then conditioning</div></div><div class="tb-badge">TODAY</div></div>
+    <div class="ex"><div class="ex-chk done">✓</div><div><div class="ex-name">Goblet Squat</div><div class="ex-note">Full depth. Drive knees out.</div></div><div><div class="ex-sets">4×12</div></div></div>
+    <div class="ex"><div class="ex-chk done">✓</div><div><div class="ex-name">Romanian Deadlift</div><div class="ex-note">Controlled hinge. Hamstring tension throughout.</div></div><div><div class="ex-sets">3×12</div></div></div>
+    <div class="ex"><div class="ex-chk"></div><div><div class="ex-name">Walking Lunges</div><div class="ex-note">Upright torso. Full knee bend.</div></div><div><div class="ex-sets">3×20 steps</div></div></div>
+    <div class="ex"><div class="ex-chk"></div><div><div class="ex-name">Stair Walk / Incline Treadmill</div><div class="ex-note">30 minutes. Steady pace. Not a sprint.</div></div><div><div class="ex-sets">30 min</div></div></div>
+  </div>
+</div>
+<div id="nutrition" class="tab-panel">
+  <div class="macro-row">
+    <div class="mc"><div class="mc-n">1,750</div><div class="mc-l">CALORIES</div></div>
+    <div class="mc"><div class="mc-n">150g</div><div class="mc-l">PROTEIN</div></div>
+    <div class="mc"><div class="mc-n">160g</div><div class="mc-l">CARBS</div></div>
+    <div class="mc"><div class="mc-n">52g</div><div class="mc-l">FAT</div></div>
+  </div>
+</div>
+<div id="recipes" class="tab-panel">
+  <div class="recipe">
+    <div class="rh">
+      <div class="rh-name">High-Protein Salmon Tray Bake</div>
+      <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--sub);margin-top:4px;letter-spacing:2px">DINNER · 440 KCAL · FAT LOSS PHASE</div>
+      <div class="rh-macros"><div class="rm"><div class="rm-n">46g</div><div class="rm-l">Protein</div></div><div class="rm"><div class="rm-n">22g</div><div class="rm-l">Carbs</div></div><div class="rm"><div class="rm-n">20g</div><div class="rm-l">Fat</div></div></div>
+    </div>
+    <div class="rb">
+      <div class="ri"><span>Salmon fillet</span><span style="color:var(--sub)">180g</span></div>
+      <div class="ri"><span>Tenderstem broccoli, cherry tomatoes, lemon</span><span style="color:var(--sub)">large portions</span></div>
+      <div class="ri"><span>Olive oil, garlic, chilli flakes</span><span style="color:var(--sub)">1 tsp, 2 cloves</span></div>
+      <div style="margin-top:10px">Line a baking tray. Vegetables around the salmon. Drizzle, season, 200°C for 18 minutes. Single tray. One portion. Done. This is the fat loss phase dinner that never gets boring.</div>
+    </div>
+  </div>
+</div>
+<div id="checkin" class="tab-panel">
+  <div style="font-size:20px;font-weight:700;margin-bottom:4px">Week 9 Check-in</div>
+  <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--sub);margin-bottom:22px">Izzy reads every one</div>
+  <div class="ci-block"><div class="ci-lbl">Training quality <span class="ci-score" id="r1">9</span></div><input type="range" class="ci-slider" min="1" max="10" value="9" oninput="document.getElementById('r1').textContent=this.value"></div>
+  <div class="ci-block"><div class="ci-lbl">Nutrition adherence <span class="ci-score" id="r2">8</span></div><input type="range" class="ci-slider" min="1" max="10" value="8" oninput="document.getElementById('r2').textContent=this.value"></div>
+  <div class="ci-block"><div class="ci-lbl">Energy levels <span class="ci-score" id="r3">7</span></div><input type="range" class="ci-slider" min="1" max="10" value="7" oninput="document.getElementById('r3').textContent=this.value"></div>
+  <textarea class="ci-area" style="margin-top:10px" placeholder="Tell Izzy how the week went..."></textarea>
+  <button class="btn-sub">send check-in</button>
+</div>
+<script>
+let p=0;const pe=document.getElementById('ldPct');
+const iv=setInterval(()=>{p+=Math.random()*10+5;if(p>=100){p=100;clearInterval(iv);setTimeout(()=>document.getElementById('loader').classList.add('out'),600);}pe.textContent=Math.floor(p)+'%';},110);
+function sw(el,id){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('on'));el.classList.add('on');document.getElementById(id).classList.add('on');}
+document.querySelectorAll('.ex-chk').forEach(c=>c.addEventListener('click',()=>{c.classList.toggle('done');c.textContent=c.classList.contains('done')?'✓':'';}));
+</script>
+</body>
+</html>
